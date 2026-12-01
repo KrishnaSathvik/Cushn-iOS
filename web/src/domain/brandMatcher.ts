@@ -26,6 +26,7 @@ const categoryWords: readonly [SeedKey, ReadonlySet<string>][] = [
   ["subscriptions", new Set(["subscription", "membership", "gym"])],
   ["investments", new Set(["investment", "investments", "401k", "ira"])],
   ["transfers", new Set(["transfer", "savings"])],
+  ["loans", new Set(["loan", "loans"])],
 ]
 
 const symbolWords: Record<string, string> = {

@@ -92,7 +92,8 @@ private enum V1Fixture {
 
     @Test func storeHasNoDamage() throws {
         let (repository, ledger) = try V1Fixture.openCopy()
-        #expect(SeedCategory.allCases.allSatisfy { ledger.categories[$0.id] != nil })
+        #expect(SeedCategory.allCases.filter { $0 != .loans }.allSatisfy { ledger.categories[$0.id] != nil })
+        #expect(ledger.categories[SeedCategory.loans.id] == nil)
         #expect(ledger.categories.count == 9)
         for id in ledger.payments.keys {
             let first = ledger.paymentRevisions[id]?.first

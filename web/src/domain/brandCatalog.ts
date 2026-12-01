@@ -9,6 +9,7 @@ export type BrandCategory =
   | "investments"
   | "transfers"
   | "other"
+  | "loans"
 
 export type Brand = {
   key: string
@@ -211,7 +212,33 @@ export const fullBleedIcons: readonly string[] = [
   "lowes",
   "dhl",
   "delta",
-  "hilton"
+  "hilton",
+  "mohela",
+  "sallie-mae",
+  "college-ave",
+  "earnest",
+  "rocket-mortgage",
+  "pennymac",
+  "loandepot",
+  "freedom-mortgage",
+  "newrez",
+  "guild-mortgage",
+  "upstart",
+  "prosper",
+  "onemain",
+  "upgrade",
+  "best-egg",
+  "avant",
+  "achieve",
+  "toyota-financial",
+  "ford-credit",
+  "gm-financial",
+  "hyundai-finance",
+  "westlake",
+  "credit-acceptance",
+  "laurel-road",
+  "flagstar",
+  "carmax-auto"
 ]
 
 export const iconFiles: Readonly<Record<string, { light: string; dark?: string }>> = {
@@ -1452,6 +1479,84 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
   "shell": {
     "light": "shell.svg",
     "dark": "shell-dark.svg"
+  },
+  "mohela": {
+    "light": "mohela.png"
+  },
+  "sallie-mae": {
+    "light": "sallie-mae.png"
+  },
+  "college-ave": {
+    "light": "college-ave.png"
+  },
+  "earnest": {
+    "light": "earnest.png"
+  },
+  "rocket-mortgage": {
+    "light": "rocket-mortgage.png"
+  },
+  "pennymac": {
+    "light": "pennymac.png"
+  },
+  "loandepot": {
+    "light": "loandepot.png"
+  },
+  "freedom-mortgage": {
+    "light": "freedom-mortgage.png"
+  },
+  "newrez": {
+    "light": "newrez.png"
+  },
+  "guild-mortgage": {
+    "light": "guild-mortgage.png"
+  },
+  "upstart": {
+    "light": "upstart.png"
+  },
+  "prosper": {
+    "light": "prosper.png"
+  },
+  "onemain": {
+    "light": "onemain.png"
+  },
+  "upgrade": {
+    "light": "upgrade.png"
+  },
+  "best-egg": {
+    "light": "best-egg.png"
+  },
+  "avant": {
+    "light": "avant.png"
+  },
+  "achieve": {
+    "light": "achieve.png"
+  },
+  "toyota-financial": {
+    "light": "toyota-financial.png"
+  },
+  "ford-credit": {
+    "light": "ford-credit.png"
+  },
+  "gm-financial": {
+    "light": "gm-financial.png"
+  },
+  "hyundai-finance": {
+    "light": "hyundai-finance.png"
+  },
+  "westlake": {
+    "light": "westlake.png"
+  },
+  "credit-acceptance": {
+    "light": "credit-acceptance.png"
+  },
+  "laurel-road": {
+    "light": "laurel-road.png"
+  },
+  "flagstar": {
+    "light": "flagstar.png"
+  },
+  "carmax-auto": {
+    "light": "carmax-auto.png"
   },
   "tesla": {
     "light": "tesla.svg"
@@ -9995,6 +10100,637 @@ export const brands: readonly Brand[] = [
     ],
     "icon": "shell",
     "symbol": null
+  },
+  {
+    "key": "mohela",
+    "name": "MOHELA",
+    "category": "loans",
+    "aliases": [
+      "mohela"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "mohela",
+    "symbol": "banknote"
+  },
+  {
+    "key": "sallie-mae",
+    "name": "Sallie Mae",
+    "category": "loans",
+    "aliases": [
+      "salliemae"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "sallie-mae",
+    "symbol": "banknote"
+  },
+  {
+    "key": "college-ave",
+    "name": "College Ave",
+    "category": "loans",
+    "aliases": [
+      "college ave",
+      "college avenue"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "college-ave",
+    "symbol": "banknote"
+  },
+  {
+    "key": "earnest",
+    "name": "Earnest",
+    "category": "loans",
+    "aliases": [
+      "earnest"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "earnest",
+    "symbol": "banknote"
+  },
+  {
+    "key": "rocket-mortgage",
+    "name": "Rocket Mortgage",
+    "category": "loans",
+    "aliases": [
+      "rocket mortgage"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "rocket-mortgage",
+    "symbol": "banknote"
+  },
+  {
+    "key": "pennymac",
+    "name": "PennyMac",
+    "category": "loans",
+    "aliases": [
+      "penny mac"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "pennymac",
+    "symbol": "banknote"
+  },
+  {
+    "key": "loandepot",
+    "name": "loanDepot",
+    "category": "loans",
+    "aliases": [
+      "loan depot"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "loandepot",
+    "symbol": "banknote"
+  },
+  {
+    "key": "freedom-mortgage",
+    "name": "Freedom Mortgage",
+    "category": "loans",
+    "aliases": [
+      "freedom mortgage"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "freedom-mortgage",
+    "symbol": "banknote"
+  },
+  {
+    "key": "newrez",
+    "name": "Newrez",
+    "category": "loans",
+    "aliases": [
+      "newrez"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "newrez",
+    "symbol": "banknote"
+  },
+  {
+    "key": "guild-mortgage",
+    "name": "Guild Mortgage",
+    "category": "loans",
+    "aliases": [
+      "guild mortgage"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "guild-mortgage",
+    "symbol": "banknote"
+  },
+  {
+    "key": "upstart",
+    "name": "Upstart",
+    "category": "loans",
+    "aliases": [
+      "upstart"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "upstart",
+    "symbol": "banknote"
+  },
+  {
+    "key": "prosper",
+    "name": "Prosper",
+    "category": "loans",
+    "aliases": [
+      "prosper"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "prosper",
+    "symbol": "banknote"
+  },
+  {
+    "key": "onemain",
+    "name": "OneMain",
+    "category": "loans",
+    "aliases": [
+      "one main",
+      "one main financial"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "onemain",
+    "symbol": "banknote"
+  },
+  {
+    "key": "upgrade",
+    "name": "Upgrade",
+    "category": "loans",
+    "aliases": [
+      "upgrade"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "upgrade",
+    "symbol": "banknote"
+  },
+  {
+    "key": "best-egg",
+    "name": "Best Egg",
+    "category": "loans",
+    "aliases": [
+      "best egg"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "best-egg",
+    "symbol": "banknote"
+  },
+  {
+    "key": "avant",
+    "name": "Avant",
+    "category": "loans",
+    "aliases": [
+      "avant"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "avant",
+    "symbol": "banknote"
+  },
+  {
+    "key": "achieve",
+    "name": "Achieve",
+    "category": "loans",
+    "aliases": [
+      "achieve"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "achieve",
+    "symbol": "banknote"
+  },
+  {
+    "key": "toyota-financial",
+    "name": "Toyota Financial",
+    "category": "loans",
+    "aliases": [
+      "toyota financial",
+      "toyota financial services",
+      "tfs"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "toyota-financial",
+    "symbol": "banknote"
+  },
+  {
+    "key": "ford-credit",
+    "name": "Ford Credit",
+    "category": "loans",
+    "aliases": [
+      "ford credit"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "ford-credit",
+    "symbol": "banknote"
+  },
+  {
+    "key": "gm-financial",
+    "name": "GM Financial",
+    "category": "loans",
+    "aliases": [
+      "gm financial"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "gm-financial",
+    "symbol": "banknote"
+  },
+  {
+    "key": "hyundai-finance",
+    "name": "Hyundai Finance",
+    "category": "loans",
+    "aliases": [
+      "hyundai finance",
+      "hyundai capital"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "hyundai-finance",
+    "symbol": "banknote"
+  },
+  {
+    "key": "westlake",
+    "name": "Westlake Financial",
+    "category": "loans",
+    "aliases": [
+      "westlake",
+      "westlake financial"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "westlake",
+    "symbol": "banknote"
+  },
+  {
+    "key": "credit-acceptance",
+    "name": "Credit Acceptance",
+    "category": "loans",
+    "aliases": [
+      "credit acceptance"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "credit-acceptance",
+    "symbol": "banknote"
+  },
+  {
+    "key": "laurel-road",
+    "name": "Laurel Road",
+    "category": "loans",
+    "aliases": [
+      "laurel road"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "laurel-road",
+    "symbol": "banknote"
+  },
+  {
+    "key": "flagstar",
+    "name": "Flagstar",
+    "category": "loans",
+    "aliases": [
+      "flagstar"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "flagstar",
+    "symbol": "banknote"
+  },
+  {
+    "key": "carmax-auto",
+    "name": "CarMax",
+    "category": "loans",
+    "aliases": [
+      "carmax",
+      "carmax auto"
+    ],
+    "qualifiers": [
+      "loan",
+      "loans",
+      "student",
+      "auto",
+      "car",
+      "mortgage",
+      "personal",
+      "refinance",
+      "refi",
+      "financial",
+      "finance",
+      "servicing"
+    ],
+    "icon": "carmax-auto",
+    "symbol": "banknote"
   },
   {
     "key": "tesla",

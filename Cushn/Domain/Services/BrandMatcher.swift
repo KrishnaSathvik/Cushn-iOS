@@ -39,6 +39,7 @@ enum BrandMatcher {
         (.subscriptions, ["subscription", "membership", "gym"]),
         (.investments, ["investment", "investments", "401k", "ira"]),
         (.transfers, ["transfer", "savings"]),
+        (.loans, ["loan", "loans"]),
     ]
 
     /// Neutral symbols for everyday bills with no recognizable provider.

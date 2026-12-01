@@ -72,7 +72,7 @@ struct ReviewDismissal: Hashable, Codable, Sendable {
 
 /// Built-in default categories. IDs are fixed so that seeding stays idempotent.
 enum SeedCategory: Int, CaseIterable, Sendable {
-    case creditCards, subscriptions, housing, utilities, insurance, investments, transfers, other
+    case creditCards, subscriptions, housing, utilities, insurance, investments, transfers, other, loans
 
     var id: UUID {
         UUID(uuidString: String(format: "C0000000-0000-4000-8000-%012d", rawValue + 1))!
@@ -88,6 +88,7 @@ enum SeedCategory: Int, CaseIterable, Sendable {
         case .investments: "Investments"
         case .transfers: "Transfers"
         case .other: "Other"
+        case .loans: "Loans"
         }
     }
 
@@ -98,6 +99,7 @@ enum SeedCategory: Int, CaseIterable, Sendable {
         case .investments: .investment
         case .transfers: .transfer
         case .other: .unclassified
+        case .loans: .creditRepayment
         }
     }
 }

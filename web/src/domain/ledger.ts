@@ -15,6 +15,7 @@ export type SeedKey =
   | "investments"
   | "transfers"
   | "other"
+  | "loans"
 
 type Seed = { readonly id: string; readonly title: string; readonly kind: ReportingKind; readonly raw: number }
 
@@ -27,6 +28,7 @@ export const SEEDS: Record<SeedKey, Seed> = {
   investments: { id: "C0000000-0000-4000-8000-000000000006", title: "Investments", kind: "investment", raw: 5 },
   transfers: { id: "C0000000-0000-4000-8000-000000000007", title: "Transfers", kind: "transfer", raw: 6 },
   other: { id: "C0000000-0000-4000-8000-000000000008", title: "Other", kind: "unclassified", raw: 7 },
+  loans: { id: "C0000000-0000-4000-8000-000000000009", title: "Loans", kind: "creditRepayment", raw: 8 },
 }
 
 export const SEED_ORDER: readonly SeedKey[] = [
@@ -38,6 +40,7 @@ export const SEED_ORDER: readonly SeedKey[] = [
   "investments",
   "transfers",
   "other",
+  "loans",
 ]
 
 export function seedKey(id: string): SeedKey | null {
