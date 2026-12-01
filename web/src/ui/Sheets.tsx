@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react"
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react"
 import { LATEST, ORIGIN, type YearMonth } from "../domain/calendar.ts"
 import type { ReportingKind } from "../domain/ledger.ts"
 import { SEEDS } from "../domain/ledger.ts"
@@ -339,13 +339,16 @@ function Sections() {
     <>
       <SheetHeader title="Sections" onClose={cushn.pop} closeLabel="Done" />
       <div className="sheet-body">
-        {cushn.view.allCategories.map((category, index) => (
-          <div className="section-row" key={category.id}>
-            <button type="button" className="section-name" onClick={() => cushn.push({ kind: "section", id: category.id })}>{category.title}</button>
-            <button type="button" className="text-button" disabled={index === 0} onClick={() => shift(order, index, -1, cushn.moveSections)}>Up</button>
-            <button type="button" className="text-button" disabled={index === order.length - 1} onClick={() => shift(order, index, 1, cushn.moveSections)}>Down</button>
-          </div>
-        ))}
+        <DragRows
+          ids={order}
+          onReorder={cushn.moveSections}
+          name={(id) => cushn.view.allCategories.find((category) => category.id === id)?.title ?? "section"}
+          row={(id) => (
+            <button type="button" className="section-name" onClick={() => cushn.push({ kind: "section", id })}>
+              {cushn.view.allCategories.find((category) => category.id === id)?.title}
+            </button>
+          )}
+        />
         <form className="add-section" onSubmit={(event) => { event.preventDefault(); if (name.trim()) { cushn.addSection(name); setName("") } }}>
           <input value={name} placeholder="New section" onChange={(event) => setName(event.target.value)} />
           <button type="submit" className="text-button strong">Add</button>
@@ -401,70 +404,91 @@ function SectionEditor({ id }: { id: string }) {
 function PaymentOrder({ categoryID }: { categoryID: string }) {
   const cushn = useCushn()
   const rows = cushn.view.sections.find((section) => section.id === categoryID)?.rows ?? []
-  const saved = rows.map((row) => row.id)
+  if (rows.length < 2) return null
+  return (
+    <>
+      <p className="field-label">Order</p>
+      <DragRows
+        ids={rows.map((row) => row.id)}
+        onReorder={cushn.reorderRows}
+        name={(id) => rows.find((row) => row.id === id)?.name ?? "payment"}
+        row={(id) => <span>{rows.find((row) => row.id === id)?.name}</span>}
+      />
+      <p className="secondary">Order applies from {monthName(cushn.month)} onward. Earlier months stay as they are.</p>
+    </>
+  )
+}
+
+function DragRows({ ids, onReorder, name, row }: { ids: readonly string[]; onReorder: (ids: readonly string[]) => void; name: (id: string) => string; row: (id: string) => ReactNode }) {
+  const listRef = useRef<HTMLDivElement>(null)
   const [order, setOrder] = useState<string[] | null>(null)
   const [lift, setLift] = useState<string | null>(null)
   const orderRef = useRef<string[] | null>(null)
   const dragID = useRef<string | null>(null)
-  const ids = order ?? saved
-  if (rows.length < 2) return null
-  const byID = new Map(rows.map((row) => [row.id, row.name]))
-  function finish(target: HTMLButtonElement, pointerId: number) {
-    if (target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId)
-    if (orderRef.current) cushn.reorderRows(orderRef.current)
-    dragID.current = null
-    orderRef.current = null
-    setLift(null)
-    setOrder(null)
+  const shown = order ?? [...ids]
+
+  function begin(event: ReactPointerEvent<HTMLButtonElement>, id: string) {
+    if (shown.length < 2 || (event.pointerType === "mouse" && event.button !== 0)) return
+    event.preventDefault()
+    const start = [...shown]
+    dragID.current = id
+    orderRef.current = start
+    setOrder(start)
+    setLift(id)
+    const pointerId = event.pointerId
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId || !dragID.current || !orderRef.current) return
+      ev.preventDefault()
+      const scroller = listRef.current?.closest(".sheet-body")
+      if (scroller instanceof HTMLElement) {
+        const box = scroller.getBoundingClientRect()
+        if (ev.clientY < box.top + 48) scroller.scrollTop -= 14
+        else if (ev.clientY > box.bottom - 48) scroller.scrollTop += 14
+      }
+      const over = neighborAt(listRef.current, orderRef.current, dragID.current, ev.clientY)
+      if (!over) return
+      const next = moveItem(orderRef.current, dragID.current, over)
+      orderRef.current = next
+      setOrder(next)
+    }
+    const end = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId) return
+      window.removeEventListener("pointermove", move)
+      window.removeEventListener("pointerup", end)
+      window.removeEventListener("pointercancel", end)
+      if (orderRef.current) onReorder([...orderRef.current])
+      dragID.current = null
+      orderRef.current = null
+      setLift(null)
+      setOrder(null)
+    }
+    window.addEventListener("pointermove", move, { passive: false })
+    window.addEventListener("pointerup", end)
+    window.addEventListener("pointercancel", end)
   }
 
   return (
-    <div className={lift ? "order-list dragging" : "order-list"}>
-      <p className="field-label">Order</p>
-      {ids.map((id, index) => (
+    <div className={lift ? "order-list dragging" : "order-list"} ref={listRef}>
+      {shown.map((id) => (
         <div className={lift === id ? "order-row lifting" : "order-row"} key={id} data-order-id={id}>
-          <button
-            type="button"
-            className="drag-handle"
-            aria-label={`Drag to reorder ${byID.get(id) ?? "payment"}`}
-            onPointerDown={(event) => {
-              if (event.pointerType === "mouse" && event.button !== 0) return
-              event.preventDefault()
-              dragID.current = id
-              orderRef.current = ids
-              setLift(id)
-              setOrder(ids)
-              event.currentTarget.setPointerCapture(event.pointerId)
-            }}
-            onPointerMove={(event) => {
-              if (!dragID.current || !orderRef.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return
-              const over = neighborAt(orderRef.current, dragID.current, event.clientY)
-              if (!over) return
-              const next = moveItem(orderRef.current, dragID.current, over)
-              orderRef.current = next
-              setOrder(next)
-            }}
-            onPointerUp={(event) => finish(event.currentTarget, event.pointerId)}
-            onPointerCancel={(event) => finish(event.currentTarget, event.pointerId)}
-          >
-            <IconReorder />
-          </button>
-          <span>{byID.get(id)}</span>
-          <button type="button" className="text-button" disabled={index === 0} onClick={() => cushn.reorderRows(moveIndex(ids, index, -1))}>Up</button>
-          <button type="button" className="text-button" disabled={index === ids.length - 1} onClick={() => cushn.reorderRows(moveIndex(ids, index, 1))}>Down</button>
+          {row(id)}
+          {shown.length > 1 ? (
+            <button type="button" className="drag-handle" aria-label={`Drag to reorder ${name(id)}`} onPointerDown={(event) => begin(event, id)}>
+              <IconReorder />
+            </button>
+          ) : null}
         </div>
       ))}
-      <p className="secondary">Order applies from {monthName(cushn.month)} onward. Earlier months stay as they are.</p>
     </div>
   )
 }
 
-function neighborAt(ids: readonly string[], id: string, y: number): string | null {
+function neighborAt(list: HTMLElement | null, ids: readonly string[], id: string, y: number): string | null {
   const index = ids.indexOf(id)
-  if (index < 0) return null
-  const rows = [...document.querySelectorAll<HTMLElement>(".order-list [data-order-id]")]
-  const before = index > 0 ? rows.find((row) => row.dataset.orderId === ids[index - 1]) : null
-  const after = index < ids.length - 1 ? rows.find((row) => row.dataset.orderId === ids[index + 1]) : null
+  if (!list || index < 0) return null
+  const rows = [...list.querySelectorAll<HTMLElement>("[data-order-id]")]
+  const before = index > 0 ? rows.find((item) => item.dataset.orderId === ids[index - 1]) : null
+  const after = index < ids.length - 1 ? rows.find((item) => item.dataset.orderId === ids[index + 1]) : null
   if (after) {
     const box = after.getBoundingClientRect()
     if (y > box.top + box.height / 2) return ids[index + 1]
@@ -476,18 +500,14 @@ function neighborAt(ids: readonly string[], id: string, y: number): string | nul
   return null
 }
 
-function moveItem(ids: string[], id: string, over: string): string[] {
+function moveItem(ids: readonly string[], id: string, over: string): string[] {
   const from = ids.indexOf(id)
   const to = ids.indexOf(over)
-  if (from < 0 || to < 0 || from === to) return ids
+  if (from < 0 || to < 0 || from === to) return [...ids]
   const next = [...ids]
   next.splice(from, 1)
   next.splice(to, 0, id)
   return next
-}
-
-function moveIndex(ids: string[], index: number, direction: number): string[] {
-  return moveItem(ids, ids[index], ids[index + direction])
 }
 
 function Review({ month }: { month: YearMonth }) {
@@ -614,13 +634,4 @@ function About() {
 
 function Note({ title, body }: { title: string; body: string }) {
   return <div className="note"><h3>{title}</h3><p>{body}</p></div>
-}
-
-function shift(order: string[], index: number, direction: number, apply: (ids: readonly string[]) => void) {
-  const next = [...order]
-  const target = index + direction
-  const item = next.splice(index, 1)[0]
-  if (!item) return
-  next.splice(target, 0, item)
-  apply(next)
 }

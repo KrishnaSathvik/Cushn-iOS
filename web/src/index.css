@@ -568,9 +568,9 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: 0; }
 .coach span { display: block; color: var(--secondary); font-size: 13px; }
 .order-list { display: flex; flex-direction: column; margin-top: 8px; }
 .order-list.dragging { touch-action: none; }
-.order-row { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--hairline); }
-.order-row.lifting { background: var(--surface); }
-.order-row > span { flex: 1; font-size: 17px; }
+.order-row { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--hairline); touch-action: pan-y; }
+.order-row.lifting { background: var(--surface); position: relative; z-index: 1; }
+.order-row > span, .order-row > .section-name { flex: 1; min-width: 0; font-size: 17px; text-align: left; }
 .drag-handle { width: 44px; height: 44px; border: 0; background: transparent; color: var(--secondary); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .drag-handle svg { width: 18px; height: 18px; }
 .onboarding {
