@@ -50,6 +50,8 @@ enum BrandMatcher {
         "trash": "trash", "garbage": "trash", "waste": "trash", "recycling": "trash",
         "internet": "wifi", "wifi": "wifi", "broadband": "wifi",
         "phone": "phone", "cell": "phone",
+        "cinema": "film", "cinemas": "film", "movie": "film", "movies": "film",
+        "theater": "film", "theatre": "film", "theaters": "film", "theatres": "film",
         "insurance": "shield",
         "car": "car", "card": "creditcard", "loan": "banknote",
     ]

@@ -94,6 +94,10 @@ export const fullBleedIcons: readonly string[] = [
   "directv",
   "espn",
   "siriusxm",
+  "amc-theatres",
+  "cinemark",
+  "marcus-theatres",
+  "regal",
   "calm",
   "betterhelp",
   "noom",
@@ -108,6 +112,7 @@ export const fullBleedIcons: readonly string[] = [
   "equinox",
   "bumble",
   "hinge",
+  "base44",
   "docusign",
   "intuit",
   "capital-one",
@@ -126,6 +131,20 @@ export const fullBleedIcons: readonly string[] = [
   "affirm",
   "credit-karma",
   "remitly",
+  "ria",
+  "worldremit",
+  "xoom",
+  "xe",
+  "sharethemeal",
+  "ketto",
+  "kiva",
+  "unicef",
+  "oxfam",
+  "red-cross",
+  "wwf",
+  "st-jude",
+  "feeding-america",
+  "habitat",
   "fidelity",
   "vanguard",
   "schwab",
@@ -133,6 +152,20 @@ export const fullBleedIcons: readonly string[] = [
   "acorns",
   "betterment",
   "wealthfront",
+  "american-water",
+  "pge",
+  "ameren",
+  "duke-energy",
+  "xcel-energy",
+  "con-edison",
+  "dominion-energy",
+  "fpl",
+  "eversource",
+  "pseg",
+  "entergy",
+  "sce",
+  "firstenergy",
+  "southern-company",
   "comcast",
   "spectrum",
   "cox",
@@ -312,6 +345,18 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
   },
   "battle-net": {
     "light": "battle-net.svg"
+  },
+  "amc-theatres": {
+    "light": "amc-theatres.png"
+  },
+  "cinemark": {
+    "light": "cinemark.png"
+  },
+  "marcus-theatres": {
+    "light": "marcus-theatres.png"
+  },
+  "regal": {
+    "light": "regal.png"
   },
   "patreon": {
     "light": "patreon.svg",
@@ -516,6 +561,26 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
     "light": "suno.svg",
     "dark": "suno-dark.svg"
   },
+  "lovable": {
+    "light": "lovable.svg"
+  },
+  "base44": {
+    "light": "base44.png"
+  },
+  "groq": {
+    "light": "groq.svg"
+  },
+  "openrouter": {
+    "light": "openrouter.svg"
+  },
+  "replicate": {
+    "light": "replicate.svg",
+    "dark": "replicate-dark.svg"
+  },
+  "ollama": {
+    "light": "ollama.svg",
+    "dark": "ollama-dark.svg"
+  },
   "github": {
     "light": "github.svg",
     "dark": "github-dark.svg"
@@ -531,7 +596,8 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
     "dark": "vercel-dark.svg"
   },
   "netlify": {
-    "light": "netlify.svg"
+    "light": "netlify.svg",
+    "dark": "netlify-dark.svg"
   },
   "replit": {
     "light": "replit.svg"
@@ -622,6 +688,53 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
   },
   "stripe": {
     "light": "stripe.svg"
+  },
+  "fly": {
+    "light": "fly.svg",
+    "dark": "fly-dark.svg"
+  },
+  "neon": {
+    "light": "neon.svg"
+  },
+  "v0": {
+    "light": "v0.svg",
+    "dark": "v0-dark.svg"
+  },
+  "clerk": {
+    "light": "clerk.svg"
+  },
+  "resend": {
+    "light": "resend.svg",
+    "dark": "resend-dark.svg"
+  },
+  "convex": {
+    "light": "convex.svg"
+  },
+  "upstash": {
+    "light": "upstash.svg",
+    "dark": "upstash-dark.svg"
+  },
+  "mongodb": {
+    "light": "mongodb.svg"
+  },
+  "planetscale": {
+    "light": "planetscale.svg",
+    "dark": "planetscale-dark.svg"
+  },
+  "turso": {
+    "light": "turso.svg",
+    "dark": "turso-dark.svg"
+  },
+  "posthog": {
+    "light": "posthog.svg",
+    "dark": "posthog-dark.svg"
+  },
+  "appwrite": {
+    "light": "appwrite.svg"
+  },
+  "deno": {
+    "light": "deno.svg",
+    "dark": "deno-dark.svg"
   },
   "adobe": {
     "light": "adobe.svg"
@@ -947,6 +1060,71 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
   "remitly": {
     "light": "remitly.png"
   },
+  "ria": {
+    "light": "ria.png"
+  },
+  "moneygram": {
+    "light": "moneygram.svg"
+  },
+  "payoneer": {
+    "light": "payoneer.svg"
+  },
+  "worldremit": {
+    "light": "worldremit.png"
+  },
+  "xoom": {
+    "light": "xoom.png"
+  },
+  "xe": {
+    "light": "xe.png"
+  },
+  "sharethemeal": {
+    "light": "sharethemeal.png"
+  },
+  "ketto": {
+    "light": "ketto.png"
+  },
+  "gofundme": {
+    "light": "gofundme.svg"
+  },
+  "justgiving": {
+    "light": "justgiving.svg"
+  },
+  "kiva": {
+    "light": "kiva.png"
+  },
+  "unicef": {
+    "light": "unicef.png"
+  },
+  "oxfam": {
+    "light": "oxfam.png"
+  },
+  "red-cross": {
+    "light": "red-cross.png"
+  },
+  "wwf": {
+    "light": "wwf.png"
+  },
+  "st-jude": {
+    "light": "st-jude.png"
+  },
+  "feeding-america": {
+    "light": "feeding-america.png"
+  },
+  "habitat": {
+    "light": "habitat.png"
+  },
+  "wikipedia": {
+    "light": "wikipedia.svg",
+    "dark": "wikipedia-dark.svg"
+  },
+  "kofi": {
+    "light": "kofi.svg"
+  },
+  "buymeacoffee": {
+    "light": "buymeacoffee.svg",
+    "dark": "buymeacoffee-dark.svg"
+  },
   "robinhood": {
     "light": "robinhood.svg",
     "dark": "robinhood-dark.svg"
@@ -977,6 +1155,52 @@ export const iconFiles: Readonly<Record<string, { light: string; dark?: string }
   },
   "wealthfront": {
     "light": "wealthfront.png"
+  },
+  "american-water": {
+    "light": "american-water.png"
+  },
+  "pge": {
+    "light": "pge.png"
+  },
+  "ameren": {
+    "light": "ameren.png"
+  },
+  "duke-energy": {
+    "light": "duke-energy.png"
+  },
+  "xcel-energy": {
+    "light": "xcel-energy.png"
+  },
+  "con-edison": {
+    "light": "con-edison.png"
+  },
+  "dominion-energy": {
+    "light": "dominion-energy.png"
+  },
+  "fpl": {
+    "light": "fpl.png"
+  },
+  "eversource": {
+    "light": "eversource.png"
+  },
+  "pseg": {
+    "light": "pseg.png"
+  },
+  "entergy": {
+    "light": "entergy.png"
+  },
+  "sce": {
+    "light": "sce.png"
+  },
+  "national-grid": {
+    "light": "national-grid.svg",
+    "dark": "national-grid-dark.svg"
+  },
+  "firstenergy": {
+    "light": "firstenergy.png"
+  },
+  "southern-company": {
+    "light": "southern-company.png"
   },
   "verizon": {
     "light": "verizon.svg"
@@ -2061,6 +2285,112 @@ export const brands: readonly Brand[] = [
     "symbol": null
   },
   {
+    "key": "amc-theatres",
+    "name": "AMC Theatres",
+    "category": "subscriptions",
+    "aliases": [
+      "amc",
+      "amc theatres",
+      "amc theaters"
+    ],
+    "qualifiers": [
+      "movie",
+      "movies",
+      "cinema",
+      "cinemas",
+      "theater",
+      "theatre",
+      "theaters",
+      "theatres",
+      "ticket",
+      "tickets",
+      "stubs",
+      "tavern"
+    ],
+    "icon": "amc-theatres",
+    "symbol": "film"
+  },
+  {
+    "key": "cinemark",
+    "name": "Cinemark",
+    "category": "subscriptions",
+    "aliases": [
+      "cinemark",
+      "cinemark theatres",
+      "cinemark theaters"
+    ],
+    "qualifiers": [
+      "movie",
+      "movies",
+      "cinema",
+      "cinemas",
+      "theater",
+      "theatre",
+      "theaters",
+      "theatres",
+      "ticket",
+      "tickets",
+      "stubs",
+      "tavern"
+    ],
+    "icon": "cinemark",
+    "symbol": "film"
+  },
+  {
+    "key": "marcus-theatres",
+    "name": "Marcus Theatres",
+    "category": "subscriptions",
+    "aliases": [
+      "marcus",
+      "marcus theatres",
+      "marcus theaters",
+      "marcus cinema",
+      "movie tavern"
+    ],
+    "qualifiers": [
+      "movie",
+      "movies",
+      "cinema",
+      "cinemas",
+      "theater",
+      "theatre",
+      "theaters",
+      "theatres",
+      "ticket",
+      "tickets",
+      "stubs",
+      "tavern"
+    ],
+    "icon": "marcus-theatres",
+    "symbol": "film"
+  },
+  {
+    "key": "regal",
+    "name": "Regal",
+    "category": "subscriptions",
+    "aliases": [
+      "regal",
+      "regal cinemas",
+      "regal cinema"
+    ],
+    "qualifiers": [
+      "movie",
+      "movies",
+      "cinema",
+      "cinemas",
+      "theater",
+      "theatre",
+      "theaters",
+      "theatres",
+      "ticket",
+      "tickets",
+      "stubs",
+      "tavern"
+    ],
+    "icon": "regal",
+    "symbol": "film"
+  },
+  {
     "key": "patreon",
     "name": "Patreon",
     "category": "subscriptions",
@@ -3066,6 +3396,96 @@ export const brands: readonly Brand[] = [
     "symbol": null
   },
   {
+    "key": "lovable",
+    "name": "Lovable",
+    "category": "subscriptions",
+    "aliases": [
+      "lovable"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "lovable",
+    "symbol": null
+  },
+  {
+    "key": "base44",
+    "name": "Base44",
+    "category": "subscriptions",
+    "aliases": [
+      "base 44"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "base44",
+    "symbol": null
+  },
+  {
+    "key": "groq",
+    "name": "Groq",
+    "category": "subscriptions",
+    "aliases": [
+      "groq"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "groq",
+    "symbol": null
+  },
+  {
+    "key": "openrouter",
+    "name": "OpenRouter",
+    "category": "subscriptions",
+    "aliases": [
+      "open router"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "openrouter",
+    "symbol": null
+  },
+  {
+    "key": "replicate",
+    "name": "Replicate",
+    "category": "subscriptions",
+    "aliases": [
+      "replicate"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "replicate",
+    "symbol": null
+  },
+  {
+    "key": "ollama",
+    "name": "Ollama",
+    "category": "subscriptions",
+    "aliases": [
+      "ollama"
+    ],
+    "qualifiers": [
+      "credits",
+      "api",
+      "usage"
+    ],
+    "icon": "ollama",
+    "symbol": null
+  },
+  {
     "key": "github",
     "name": "GitHub",
     "category": "subscriptions",
@@ -3246,7 +3666,8 @@ export const brands: readonly Brand[] = [
     "name": "Supabase",
     "category": "subscriptions",
     "aliases": [
-      "supabase"
+      "supabase",
+      "superbase"
     ],
     "qualifiers": [
       "hosting",
@@ -3335,6 +3756,7 @@ export const brands: readonly Brand[] = [
     "name": "Railway",
     "category": "subscriptions",
     "aliases": [
+      "railway",
       "railway app"
     ],
     "qualifiers": [
@@ -3772,6 +4194,293 @@ export const brands: readonly Brand[] = [
       "email"
     ],
     "icon": "stripe",
+    "symbol": null
+  },
+  {
+    "key": "fly",
+    "name": "Fly.io",
+    "category": "subscriptions",
+    "aliases": [
+      "fly",
+      "flyio"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "fly",
+    "symbol": null
+  },
+  {
+    "key": "neon",
+    "name": "Neon",
+    "category": "subscriptions",
+    "aliases": [
+      "neon"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "neon",
+    "symbol": null
+  },
+  {
+    "key": "v0",
+    "name": "v0",
+    "category": "subscriptions",
+    "aliases": [
+      "v0"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "v0",
+    "symbol": null
+  },
+  {
+    "key": "clerk",
+    "name": "Clerk",
+    "category": "subscriptions",
+    "aliases": [
+      "clerk"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "clerk",
+    "symbol": null
+  },
+  {
+    "key": "resend",
+    "name": "Resend",
+    "category": "subscriptions",
+    "aliases": [
+      "resend"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "resend",
+    "symbol": null
+  },
+  {
+    "key": "convex",
+    "name": "Convex",
+    "category": "subscriptions",
+    "aliases": [
+      "convex"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "convex",
+    "symbol": null
+  },
+  {
+    "key": "upstash",
+    "name": "Upstash",
+    "category": "subscriptions",
+    "aliases": [
+      "upstash"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "upstash",
+    "symbol": null
+  },
+  {
+    "key": "mongodb",
+    "name": "MongoDB",
+    "category": "subscriptions",
+    "aliases": [
+      "mongo db"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "mongodb",
+    "symbol": null
+  },
+  {
+    "key": "planetscale",
+    "name": "PlanetScale",
+    "category": "subscriptions",
+    "aliases": [
+      "planet scale"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "planetscale",
+    "symbol": null
+  },
+  {
+    "key": "turso",
+    "name": "Turso",
+    "category": "subscriptions",
+    "aliases": [
+      "turso"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "turso",
+    "symbol": null
+  },
+  {
+    "key": "posthog",
+    "name": "PostHog",
+    "category": "subscriptions",
+    "aliases": [
+      "post hog"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "posthog",
+    "symbol": null
+  },
+  {
+    "key": "appwrite",
+    "name": "Appwrite",
+    "category": "subscriptions",
+    "aliases": [
+      "appwrite"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "appwrite",
+    "symbol": null
+  },
+  {
+    "key": "deno",
+    "name": "Deno",
+    "category": "subscriptions",
+    "aliases": [
+      "deno"
+    ],
+    "qualifiers": [
+      "hosting",
+      "domain",
+      "domains",
+      "cloud",
+      "website",
+      "site",
+      "server",
+      "api",
+      "usage",
+      "email"
+    ],
+    "icon": "deno",
     "symbol": null
   },
   {
@@ -5473,8 +6182,7 @@ export const brands: readonly Brand[] = [
     "name": "Goldman Sachs",
     "category": "creditCards",
     "aliases": [
-      "goldman sachs",
-      "marcus"
+      "goldman sachs"
     ],
     "qualifiers": [
       "card",
@@ -6031,7 +6739,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "paypal",
     "symbol": "arrow.left.arrow.right"
@@ -6049,7 +6758,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "venmo",
     "symbol": "arrow.left.arrow.right"
@@ -6067,7 +6777,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "cash-app",
     "symbol": "arrow.left.arrow.right"
@@ -6085,7 +6796,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "zelle",
     "symbol": "arrow.left.arrow.right"
@@ -6103,7 +6815,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "wise",
     "symbol": "arrow.left.arrow.right"
@@ -6121,7 +6834,8 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "western-union",
     "symbol": "arrow.left.arrow.right"
@@ -6139,10 +6853,401 @@ export const brands: readonly Brand[] = [
       "send",
       "credit",
       "card",
-      "rent"
+      "rent",
+      "money"
     ],
     "icon": "remitly",
     "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "ria",
+    "name": "Ria",
+    "category": "transfers",
+    "aliases": [
+      "ria",
+      "ria money transfer"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "ria",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "moneygram",
+    "name": "MoneyGram",
+    "category": "transfers",
+    "aliases": [
+      "money gram"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "moneygram",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "payoneer",
+    "name": "Payoneer",
+    "category": "transfers",
+    "aliases": [
+      "payoneer"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "payoneer",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "worldremit",
+    "name": "WorldRemit",
+    "category": "transfers",
+    "aliases": [
+      "world remit"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "worldremit",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "xoom",
+    "name": "Xoom",
+    "category": "transfers",
+    "aliases": [
+      "xoom"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "xoom",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "xe",
+    "name": "Xe",
+    "category": "transfers",
+    "aliases": [
+      "xe"
+    ],
+    "qualifiers": [
+      "transfer",
+      "transfers",
+      "send",
+      "credit",
+      "card",
+      "rent",
+      "money"
+    ],
+    "icon": "xe",
+    "symbol": "arrow.left.arrow.right"
+  },
+  {
+    "key": "sharethemeal",
+    "name": "ShareTheMeal",
+    "category": "other",
+    "aliases": [
+      "share the meal",
+      "share a meal"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "sharethemeal",
+    "symbol": null
+  },
+  {
+    "key": "ketto",
+    "name": "Ketto",
+    "category": "other",
+    "aliases": [
+      "ketto",
+      "keto"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "ketto",
+    "symbol": null
+  },
+  {
+    "key": "gofundme",
+    "name": "GoFundMe",
+    "category": "other",
+    "aliases": [
+      "go fund me"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "gofundme",
+    "symbol": null
+  },
+  {
+    "key": "justgiving",
+    "name": "JustGiving",
+    "category": "other",
+    "aliases": [
+      "just giving"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "justgiving",
+    "symbol": null
+  },
+  {
+    "key": "kiva",
+    "name": "Kiva",
+    "category": "other",
+    "aliases": [
+      "kiva"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "kiva",
+    "symbol": null
+  },
+  {
+    "key": "unicef",
+    "name": "UNICEF",
+    "category": "other",
+    "aliases": [
+      "unicef"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "unicef",
+    "symbol": null
+  },
+  {
+    "key": "oxfam",
+    "name": "Oxfam",
+    "category": "other",
+    "aliases": [
+      "oxfam"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "oxfam",
+    "symbol": null
+  },
+  {
+    "key": "red-cross",
+    "name": "American Red Cross",
+    "category": "other",
+    "aliases": [
+      "red cross",
+      "american red cross"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "red-cross",
+    "symbol": null
+  },
+  {
+    "key": "wwf",
+    "name": "WWF",
+    "category": "other",
+    "aliases": [
+      "wwf",
+      "world wildlife fund"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "wwf",
+    "symbol": null
+  },
+  {
+    "key": "st-jude",
+    "name": "St. Jude",
+    "category": "other",
+    "aliases": [
+      "stjude"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "st-jude",
+    "symbol": null
+  },
+  {
+    "key": "feeding-america",
+    "name": "Feeding America",
+    "category": "other",
+    "aliases": [
+      "feeding america"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "feeding-america",
+    "symbol": null
+  },
+  {
+    "key": "habitat",
+    "name": "Habitat for Humanity",
+    "category": "other",
+    "aliases": [
+      "habitat",
+      "habitat for humanity"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "habitat",
+    "symbol": null
+  },
+  {
+    "key": "wikipedia",
+    "name": "Wikipedia",
+    "category": "other",
+    "aliases": [
+      "wikipedia"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "wikipedia",
+    "symbol": null
+  },
+  {
+    "key": "kofi",
+    "name": "Ko-fi",
+    "category": "other",
+    "aliases": [
+      "ko fi"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "kofi",
+    "symbol": null
+  },
+  {
+    "key": "buymeacoffee",
+    "name": "Buy Me a Coffee",
+    "category": "other",
+    "aliases": [
+      "buy me a coffee"
+    ],
+    "qualifiers": [
+      "donation",
+      "donate",
+      "charity",
+      "giving",
+      "gift",
+      "fundraiser"
+    ],
+    "icon": "buymeacoffee",
+    "symbol": null
   },
   {
     "key": "robinhood",
@@ -6394,6 +7499,359 @@ export const brands: readonly Brand[] = [
     ],
     "icon": "wealthfront",
     "symbol": "chart.line.uptrend.xyaxis"
+  },
+  {
+    "key": "american-water",
+    "name": "American Water",
+    "category": "utilities",
+    "aliases": [
+      "american water",
+      "american water works"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "american-water",
+    "symbol": null
+  },
+  {
+    "key": "pge",
+    "name": "PG&E",
+    "category": "utilities",
+    "aliases": [
+      "pge",
+      "pacific gas"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "pge",
+    "symbol": null
+  },
+  {
+    "key": "ameren",
+    "name": "Ameren",
+    "category": "utilities",
+    "aliases": [
+      "ameren"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "ameren",
+    "symbol": null
+  },
+  {
+    "key": "duke-energy",
+    "name": "Duke Energy",
+    "category": "utilities",
+    "aliases": [
+      "duke energy",
+      "duke power"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "duke-energy",
+    "symbol": null
+  },
+  {
+    "key": "xcel-energy",
+    "name": "Xcel Energy",
+    "category": "utilities",
+    "aliases": [
+      "xcel",
+      "xcel energy"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "xcel-energy",
+    "symbol": null
+  },
+  {
+    "key": "con-edison",
+    "name": "Con Edison",
+    "category": "utilities",
+    "aliases": [
+      "con edison",
+      "con ed"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "con-edison",
+    "symbol": null
+  },
+  {
+    "key": "dominion-energy",
+    "name": "Dominion Energy",
+    "category": "utilities",
+    "aliases": [
+      "dominion energy",
+      "dominion"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "dominion-energy",
+    "symbol": null
+  },
+  {
+    "key": "fpl",
+    "name": "FPL",
+    "category": "utilities",
+    "aliases": [
+      "fpl",
+      "florida power"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "fpl",
+    "symbol": null
+  },
+  {
+    "key": "eversource",
+    "name": "Eversource",
+    "category": "utilities",
+    "aliases": [
+      "eversource"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "eversource",
+    "symbol": null
+  },
+  {
+    "key": "pseg",
+    "name": "PSE&G",
+    "category": "utilities",
+    "aliases": [
+      "pse g"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "pseg",
+    "symbol": null
+  },
+  {
+    "key": "entergy",
+    "name": "Entergy",
+    "category": "utilities",
+    "aliases": [
+      "entergy"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "entergy",
+    "symbol": null
+  },
+  {
+    "key": "sce",
+    "name": "SCE",
+    "category": "utilities",
+    "aliases": [
+      "sce",
+      "southern california edison"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "sce",
+    "symbol": null
+  },
+  {
+    "key": "national-grid",
+    "name": "National Grid",
+    "category": "utilities",
+    "aliases": [
+      "national grid"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "national-grid",
+    "symbol": null
+  },
+  {
+    "key": "firstenergy",
+    "name": "FirstEnergy",
+    "category": "utilities",
+    "aliases": [
+      "first energy"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "firstenergy",
+    "symbol": null
+  },
+  {
+    "key": "southern-company",
+    "name": "Southern Company",
+    "category": "utilities",
+    "aliases": [
+      "southern company"
+    ],
+    "qualifiers": [
+      "water",
+      "electric",
+      "electricity",
+      "power",
+      "energy",
+      "utility",
+      "utilities",
+      "sewer",
+      "gas",
+      "company",
+      "works"
+    ],
+    "icon": "southern-company",
+    "symbol": null
   },
   {
     "key": "verizon",

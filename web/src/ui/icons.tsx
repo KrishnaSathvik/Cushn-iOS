@@ -73,6 +73,8 @@ function Symbol({ name }: { name: string }) {
       return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1 14H6zM9 7V4h6v3M4 7h16" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
     case "wifi":
       return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0M10 16a4 4 0 0 1 4 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="12" cy="19" r="1.4" /></svg>
+    case "film":
+      return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 4v16M16 4v16M8 8h8M8 12h8M8 16h8" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
     case "phone":
       return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 16h.01" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
     case "shield":
