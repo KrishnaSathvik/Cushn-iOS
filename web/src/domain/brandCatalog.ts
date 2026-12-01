@@ -3312,6 +3312,7 @@ export const brands: readonly Brand[] = [
     "name": "Render",
     "category": "subscriptions",
     "aliases": [
+      "render",
       "render com"
     ],
     "qualifiers": [

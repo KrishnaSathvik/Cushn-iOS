@@ -87,6 +87,7 @@ img { display: block; max-width: 100%; }
   overflow: clip;
 }
 @media (max-width: 479px), (display-mode: standalone) {
+  html, body { overflow: hidden; }
   .app {
     position: fixed;
     inset: 0;
@@ -99,7 +100,7 @@ img { display: block; max-width: 100%; }
 }
 
 .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.scroll { flex: 1; overflow: auto; padding-bottom: calc(108px + env(safe-area-inset-bottom)); scrollbar-width: none; }
+.scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(108px + env(safe-area-inset-bottom)); scrollbar-width: none; }
 .scroll::-webkit-scrollbar { display: none; }
 .header {
   display: flex;

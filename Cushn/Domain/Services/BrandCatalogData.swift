@@ -125,7 +125,7 @@ extension BrandCatalog {
         Brand("supabase", "Supabase", .subscriptions, ["supabase"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "supabase", nil),
         Brand("firebase", "Firebase", .subscriptions, ["firebase"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "firebase", nil),
         Brand("heroku", "Heroku", .subscriptions, ["heroku"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "heroku", nil),
-        Brand("render", "Render", .subscriptions, ["render com"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "render", nil),
+        Brand("render", "Render", .subscriptions, ["render", "render com"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "render", nil),
         Brand("railway", "Railway", .subscriptions, ["railway app"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "railway", nil),
         Brand("digitalocean", "DigitalOcean", .subscriptions, ["digital ocean"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "digitalocean", nil),
         Brand("aws", "AWS", .subscriptions, ["aws", "amazon web services"], ["hosting", "domain", "domains", "cloud", "website", "site", "server", "api", "usage", "email"], "aws", nil),
