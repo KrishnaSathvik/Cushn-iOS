@@ -111,9 +111,17 @@ export function CushnProvider({ children }: { children: ReactNode }) {
   const [inboxFile, setInboxFile] = useState(loadInbox)
 
   useEffect(() => {
-    if (theme === "system") delete document.documentElement.dataset.theme
-    else document.documentElement.dataset.theme = theme
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const apply = () => {
+      if (theme === "system") delete document.documentElement.dataset.theme
+      else document.documentElement.dataset.theme = theme
+      const dark = theme === "dark" || (theme === "system" && media.matches)
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111111" : "#ffffff")
+    }
+    apply()
     localStorage.setItem(THEME_KEY, theme)
+    media.addEventListener("change", apply)
+    return () => media.removeEventListener("change", apply)
   }, [theme])
 
   useEffect(() => {
