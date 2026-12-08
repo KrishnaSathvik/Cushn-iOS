@@ -118,34 +118,42 @@ function Figure({ status, title, value }: { status: "paid" | "unconfirmed" | "sk
 
 function Donut({ slices }: { slices: { amount: number; color: string }[] }) {
   const total = slices.reduce((sum, slice) => sum + slice.amount, 0)
-  const radius = 36
-  const width = 22
-  const gap = slices.length > 1 ? 0.08 : 0
-  if (slices.length === 1) {
+  const outer = 54
+  const inner = 35
+  const visible = slices.filter((slice) => slice.amount > 0)
+  if (visible.length <= 1 || total <= 0) {
     return (
       <svg className="donut" viewBox="0 0 112 112" aria-hidden="true">
-        <circle cx="56" cy="56" r={radius} fill="none" stroke={slices[0].color} strokeWidth={width} />
+        <circle cx="56" cy="56" r={(outer + inner) / 2} fill="none" stroke={visible[0]?.color ?? "var(--track)"} strokeWidth={outer - inner} />
       </svg>
     )
   }
+  // A gap of the same width all the way across the ring, like the app's chart.
+  const gap = 3
   let angle = -Math.PI / 2
   return (
     <svg className="donut" viewBox="0 0 112 112" aria-hidden="true">
-      {slices.map((slice) => {
+      {visible.map((slice, index) => {
         const sweep = (slice.amount / total) * Math.PI * 2
-        const start = angle + gap / 2
-        const end = angle + sweep - gap / 2
+        const start = angle
         angle += sweep
-        return <path key={`${slice.color}-${start}`} d={arc(56, 56, radius, start, end)} fill="none" stroke={slice.color} strokeWidth={width} strokeLinecap="round" />
+        const path = sector(56, 56, inner, outer, start, start + sweep, gap)
+        return path ? <path key={index} d={path} fill={slice.color} /> : null
       })}
     </svg>
   )
 }
 
-function arc(cx: number, cy: number, radius: number, start: number, end: number): string {
-  const point = (angle: number) => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
-  const [x1, y1] = point(start)
-  const [x2, y2] = point(end)
-  const large = end - start > Math.PI ? 1 : 0
-  return `M ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2}`
+function sector(cx: number, cy: number, inner: number, outer: number, start: number, end: number, gap: number): string | null {
+  const outerInset = gap / 2 / outer
+  const innerInset = gap / 2 / inner
+  if (end - start <= innerInset * 2) return null
+  const point = (radius: number, angle: number) => `${cx + radius * Math.cos(angle)} ${cy + radius * Math.sin(angle)}`
+  const os = start + outerInset
+  const oe = end - outerInset
+  const is = start + innerInset
+  const ie = end - innerInset
+  const outerLarge = oe - os > Math.PI ? 1 : 0
+  const innerLarge = ie - is > Math.PI ? 1 : 0
+  return `M ${point(outer, os)} A ${outer} ${outer} 0 ${outerLarge} 1 ${point(outer, oe)} L ${point(inner, ie)} A ${inner} ${inner} 0 ${innerLarge} 0 ${point(inner, is)} Z`
 }
