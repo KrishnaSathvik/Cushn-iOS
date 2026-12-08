@@ -65,7 +65,7 @@ export function HomeScreen() {
             {view.sections.map((section) => {
               const visible = view.sections.map((item) => item.id)
               const index = visible.indexOf(section.id)
-              const firstID = view.sections[0]?.rows[0]?.id
+              const firstID = settled(view.sections[0]?.rows ?? [])[0]?.id
               return (
                 <section key={section.id} className="group" aria-labelledby={`section-${section.id}`}>
                   <div className="section-head">
@@ -90,7 +90,7 @@ export function HomeScreen() {
                       <IconPlus />
                     </button>
                   </div>
-                  {section.rows.map((row) => (
+                  {settled(section.rows).map((row) => (
                     <PaymentRow
                       key={row.id}
                       row={row}
@@ -126,6 +126,12 @@ export function Header({ trailing }: { trailing?: ReactNode }) {
       <div className="header-actions">{trailing}</div>
     </header>
   )
+}
+
+// Open payments stay on top in the user's order; paid, then skipped, sink to the bottom.
+function settled<T extends { status: string }>(rows: readonly T[]): T[] {
+  const rank = (status: string) => (status === "paid" ? 1 : status === "skipped" ? 2 : 0)
+  return rows.map((row, index) => ({ row, index })).sort((a, b) => rank(a.row.status) - rank(b.row.status) || a.index - b.index).map((entry) => entry.row)
 }
 
 function move(id: string, target: string, order: string[], apply: (ids: string[]) => void) {
