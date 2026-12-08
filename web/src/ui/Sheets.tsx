@@ -600,7 +600,7 @@ function Reminders() {
                 }}
               >
                 <PaymentIcon name={entry.name} />
-                <span>
+                <span className="inbox-text">
                   <b>{entry.name}</b>
                   <small>{status}</small>
                   <em>{detail}</em>
